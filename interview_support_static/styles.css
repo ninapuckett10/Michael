@@ -1,0 +1,495 @@
+:root {
+  --ink: #27323a;
+  --muted: #66737b;
+  --paper: rgba(255, 252, 247, 0.94);
+  --line: rgba(39, 50, 58, 0.14);
+  --coral: #c7655b;
+  --coral-dark: #a94e47;
+  --green: #526f59;
+  --teal: #2f6469;
+  --gold: #cc9f48;
+  --cream: #f4f0ea;
+  --shadow: 0 22px 70px rgba(37, 42, 44, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.morning-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: 40px clamp(16px, 4vw, 56px);
+  overflow: hidden;
+}
+
+.background-photo,
+.background-shade {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background-photo {
+  background-image: linear-gradient(
+      90deg,
+      rgba(25, 32, 36, 0.62),
+      rgba(25, 32, 36, 0.24) 48%,
+      rgba(25, 32, 36, 0.04)
+    ),
+    url("assets/morning-mail.png");
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.background-shade {
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(0deg, rgba(244, 240, 234, 0.92), transparent);
+}
+
+.mail-frame {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  margin-left: max(0px, calc((100vw - 1180px) / 2));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.mail-topbar {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.mail-topbar p,
+.eyebrow,
+.meta-row span,
+.note-tag {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.window-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 999px;
+}
+
+.dot.coral {
+  background: var(--coral);
+}
+
+.dot.gold {
+  background: var(--gold);
+}
+
+.dot.green {
+  background: var(--green);
+}
+
+.mail-preview,
+.letter-layout {
+  padding: clamp(22px, 5vw, 42px);
+}
+
+.sender-stamp {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sender-initial {
+  width: 62px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--coral), var(--teal));
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  margin-bottom: 8px;
+  font-size: 4.2rem;
+  font-weight: 850;
+  line-height: 0.95;
+}
+
+h2 {
+  margin-bottom: 7px;
+  font-size: 1.05rem;
+  font-weight: 820;
+  line-height: 1.2;
+}
+
+p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.message-meta {
+  display: grid;
+  gap: 12px;
+  padding-top: 24px;
+}
+
+.opened-meta {
+  padding-top: 0;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+}
+
+.meta-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.preview-line {
+  margin: 28px 0 16px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+  background: rgba(47, 100, 105, 0.09);
+  color: var(--ink);
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+
+.primary-button,
+.secondary-button,
+.tool-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 800;
+  line-height: 1.2;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.primary-button {
+  width: fit-content;
+  max-width: 100%;
+  padding: 13px 18px;
+  background: var(--coral);
+  color: white;
+  box-shadow: 0 12px 24px rgba(199, 101, 91, 0.28);
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: var(--coral-dark);
+  transform: translateY(-1px);
+}
+
+.letter-paper {
+  padding: 30px 0 10px;
+}
+
+.letter-paper h1 {
+  max-width: 14ch;
+  margin-bottom: 20px;
+  font-size: 3.2rem;
+}
+
+.letter-paper p {
+  max-width: 62ch;
+  color: #354047;
+  font-size: 1.05rem;
+}
+
+.signoff {
+  margin-top: 20px;
+  color: var(--coral-dark);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.support-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.support-strip p,
+.reply-area p {
+  margin-bottom: 0;
+}
+
+.support-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tool-button {
+  width: 100%;
+  padding: 11px 12px;
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+}
+
+.tool-button:hover,
+.tool-button:focus-visible,
+.tool-button.active {
+  border-color: rgba(47, 100, 105, 0.28);
+  background: rgba(47, 100, 105, 0.11);
+}
+
+.support-note {
+  display: grid;
+  gap: 6px;
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid rgba(199, 101, 91, 0.2);
+  border-radius: 8px;
+  background: white;
+}
+
+.support-note p:last-child {
+  margin-bottom: 0;
+  color: #354047;
+  font-weight: 650;
+}
+
+.memory-block {
+  padding: 4px 0 24px;
+}
+
+.memory-block ul {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.memory-block li {
+  position: relative;
+  padding-left: 24px;
+  color: #354047;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.memory-block li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--green);
+}
+
+.reply-area {
+  display: grid;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.reply-area textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  box-shadow: none;
+  line-height: 1.5;
+  padding: 12px 14px;
+}
+
+.reply-area textarea:focus {
+  border-color: rgba(47, 100, 105, 0.48);
+  box-shadow: 0 0 0 3px rgba(47, 100, 105, 0.12);
+  outline: none;
+}
+
+.secondary-button {
+  width: fit-content;
+  padding: 11px 16px;
+  background: var(--teal);
+  color: white;
+}
+
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  background: #255257;
+}
+
+.sealed-reply {
+  padding: 15px 16px;
+  border-left: 4px solid var(--green);
+  border-radius: 6px;
+  background: rgba(82, 111, 89, 0.11);
+  color: #354047;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .morning-page {
+    align-items: end;
+    padding: 18px 14px 28px;
+  }
+
+  .background-photo {
+    background-image: linear-gradient(
+        0deg,
+        rgba(25, 32, 36, 0.64),
+        rgba(25, 32, 36, 0.18) 62%,
+        rgba(25, 32, 36, 0.04)
+      ),
+      url("assets/morning-mail.png");
+    background-position: 42% center;
+  }
+
+  .mail-frame {
+    margin-left: 0;
+  }
+
+  .sender-stamp {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .sender-initial {
+    width: 50px;
+    font-size: 1.55rem;
+  }
+
+  h1 {
+    max-width: 10ch;
+    font-size: 2.8rem;
+  }
+
+  .support-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .support-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mail-preview,
+  .letter-layout {
+    padding: 20px 16px;
+  }
+
+  .mail-topbar {
+    padding: 10px 14px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 2.35rem;
+  }
+
+  .letter-paper h1 {
+    font-size: 2.15rem;
+  }
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morning Mail for Michael</title>
+    <meta
+      name="description"
+      content="A personal note to open before the interview."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="morning-page">
+      <div class="background-photo" aria-hidden="true"></div>
+      <div class="background-shade" aria-hidden="true"></div>
+
+      <section class="mail-frame" aria-label="Morning mail">
+        <div class="mail-topbar">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot coral"></span>
+            <span class="dot gold"></span>
+            <span class="dot green"></span>
+          </div>
+          <p id="mail-status">1 unread message</p>
+        </div>
+
+        <div id="preview-view" class="mail-preview">
+          <div class="sender-stamp">
+            <div class="sender-initial" aria-hidden="true">N</div>
+            <div>
+              <p class="eyebrow">Morning mail</p>
+              <h1>For Michael</h1>
+              <p>A small note to open before the interview starts.</p>
+            </div>
+          </div>
+
+          <div class="message-meta">
+            <div class="meta-row">
+              <span>From</span>
+              <strong>Nina &lt;nina@morningmail.love&gt;</strong>
+            </div>
+            <div class="meta-row">
+              <span>To</span>
+              <strong>Michael</strong>
+            </div>
+            <div class="meta-row">
+              <span>Sent</span>
+              <strong><span data-sent-date></span> at 7:15 AM</strong>
+            </div>
+            <div class="meta-row">
+              <span>Subject</span>
+              <strong>Before your interview</strong>
+            </div>
+          </div>
+
+          <p class="preview-line">Before you go in, open this.</p>
+
+          <button id="open-mail" class="primary-button" type="button">
+            Open morning mail
+          </button>
+        </div>
+
+        <article id="letter-view" class="letter-layout hidden">
+          <div class="message-meta opened-meta">
+            <div class="meta-row">
+              <span>From</span>
+              <strong>Nina &lt;nina@morningmail.love&gt;</strong>
+            </div>
+            <div class="meta-row">
+              <span>To</span>
+              <strong>Michael</strong>
+            </div>
+            <div class="meta-row">
+              <span>Sent</span>
+              <strong><span data-sent-date></span> at 7:15 AM</strong>
+            </div>
+            <div class="meta-row">
+              <span>Subject</span>
+              <strong>Before your interview</strong>
+            </div>
+          </div>
+
+          <section class="letter-paper">
+            <h1>For Michael before the interview</h1>
+            <p>Good morning, my love.</p>
+            <p>
+              Before you walk into your interview, I wanted you to have something
+              that feels like me sitting beside you for a minute.
+            </p>
+            <p>
+              You do not need to become a different person today. You just need
+              to show them the thoughtful, capable, steady person I already know.
+            </p>
+            <p>
+              Take one breath before you answer. Let yourself take up space. You
+              are allowed to be confident without proving it too hard.
+            </p>
+            <p>
+              I am proud of you before anything even happens. Go be yourself. I
+              am already rooting for you so loudly.
+            </p>
+            <p class="signoff">- Nina</p>
+          </section>
+
+          <section class="support-strip" aria-labelledby="support-title">
+            <div>
+              <h2 id="support-title">Open what you need</h2>
+              <p>Tiny reminders for the last few minutes before you walk in.</p>
+            </div>
+            <div class="support-buttons">
+              <button class="tool-button active" data-note="confidence" type="button">
+                Confidence
+              </button>
+              <button class="tool-button" data-note="calm" type="button">
+                Calm
+              </button>
+              <button class="tool-button" data-note="answer" type="button">
+                Answer reset
+              </button>
+              <button class="tool-button" data-note="after" type="button">
+                After
+              </button>
+            </div>
+          </section>
+
+          <section class="support-note" aria-live="polite">
+            <p id="note-tag" class="note-tag">Confidence</p>
+            <h2 id="note-title">You are ready</h2>
+            <p id="note-body">
+              You have already done the work. Let the interview be a
+              conversation, not a performance.
+            </p>
+          </section>
+
+          <section class="memory-block" aria-labelledby="memory-title">
+            <h2 id="memory-title">Things I know about you</h2>
+            <ul>
+              <li>You stay calm even when something matters.</li>
+              <li>
+                You are better at explaining your thoughts than you give
+                yourself credit for.
+              </li>
+              <li>You make people feel like you are actually listening.</li>
+              <li>You have handled harder mornings than this one.</li>
+            </ul>
+          </section>
+
+          <section class="reply-area" aria-labelledby="reply-title">
+            <div>
+              <h2 id="reply-title">Tiny reply</h2>
+              <p>
+                For after the interview, when the adrenaline starts to settle.
+              </p>
+            </div>
+            <textarea
+              id="reply-text"
+              aria-label="Message back to Nina"
+              placeholder="Tell Nina one thing you want her to know..."
+              rows="3"
+            ></textarea>
+            <button id="seal-reply" class="secondary-button" type="button">
+              Seal reply
+            </button>
+            <p id="sealed-reply" class="sealed-reply hidden"></p>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
